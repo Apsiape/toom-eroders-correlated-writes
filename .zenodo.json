@@ -1,0 +1,56 @@
+{
+  "title": "Synchronous Toom eroders on Z^d are stable under correlated writes priced at k^p per site for every p > d, and for d ≥ 2 the exponent d is sharp",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-04",
+  "creators": [
+    {
+      "name": "Douglas, Seth",
+      "orcid": "0009-0007-4708-3252"
+    },
+    {
+      "name": "Mghirbi, Nidhal",
+      "orcid": "0009-0005-6534-1118"
+    }
+  ],
+  "description": "How rare must faults that overwrite many sites at once be for a voting rule to keep its bit? Let independent Poisson events overwrite finite sets of sites of any diameter, at price k^p per site for k sites. On Z^d, every synchronous binary monotone automaton eroding finite islands of ones keeps its all-zero phase for every p>d, uniformly on small rate balls, and so does every rule with rate-one clocks admitting a block comparison. For d>=2 the exponent d is sharp: for the corner rule that outputs one when at least two of a site and its d positive neighbors are one, arbitrarily cheap singleton and segment writes drive every start locally to all ones when p<d, synchronously or with rate-one clocks, and also at p=d, using critical last passage from Ganguly–Ginsburg–Nam or, for d>=3, Baslingker–Spivak–Virág. Two counts meet at this power: a failure leaves a connected trace in (d+1)-dimensional space-time, on which a write meeting m cells can be counted from any of them, and segment writes along a growing face realize directed last passage in dimension d, where a finite d-th moment still allows superlinear growth. In the plane the corner rule is Toom's north-east-centre majority: in continuous time its zero phase is stable exactly for p>2, no monotone functional of joint hit probabilities characterizes stability on classes containing these writes and product-bounded faults, and arbitrarily small quadratic-weight resets erase the undecidable stationary readout of a Lindbladian voting by it in planes. For independent faulty sets of space-time locations in a four-dimensional autonomous Toom quantum memory, priced by cardinality, a fixed box-filling current-syndrome recovery survives for times linear in the system size on small price balls when p>4, while for p<=4 every such recovery can be made to fail in bounded time at any budget.",
+  "keywords": [
+    "Toom's rule",
+    "eroders",
+    "correlated noise",
+    "interacting particle systems",
+    "probabilistic cellular automata",
+    "last-passage percolation",
+    "stability",
+    "quantum memory",
+    "Lindbladians",
+    "undecidability"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Apsiape/toom-eroders-correlated-writes/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24798392",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24457163",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24816486",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

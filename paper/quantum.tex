@@ -1,0 +1,98 @@
+\section{Consequences at a fixed Lindbladian}\label{sec:quantum}
+All objects in this section are those of \cite[version~2.0.0, Section~9]{robust}, identified by the version DOI \href{https://doi.org/10.5281/zenodo.24798392}{10.5281/zenodo.24798392}. We recall them to fix the scope of the consequence.
+
+At a site of $\Z^4=\Z^2\times\Z^2$, the site space is $\mathbb C^B\otimes\mathbb C^2$, with computational basis $|\beta,k\rangle$, with a tile $\beta$ in a fixed finite alphabet $B$ and a kill bit $k\in\{0,1\}$. The first two coordinates form voting planes. The original generator is
+\[
+ \Lzero=\sum_v[(\mathsf V_v-\id)+(\mathsf C_v-\id)
+                       +(\mathsf R_v-\id)+(\Delta_v-\id)].
+\]
+Votes apply the north-east-centre majority to tiles at rate one; a tile occurring at least twice wins, with the center tile retained in a three-way tie. Checks set the kill bit when a fixed transverse majority pattern is forbidden; resets clear it; dephasing measures the local basis. The last three operations preserve letters. Each of the four channels measures its support in the computational basis and writes a function $f$ of the outcome; its Kraus operators are $|f(\zeta)\rangle\langle\zeta|$. The transverse check stencil is denoted by $W$.
+
+The projection $\pi:B\to\{\sa,\sbb\}$ specifies two letter projectors $\Pi_\sa,\Pi_\sbb$. For $0<\gamma<1/2$, let $\cA_\gamma(\mathscr L)$ be the translation-invariant stationary states whose basis statistics almost surely have, in every voting plane, one tile of frequency at least $1-\gamma$ and kill-bit frequency at most $\gamma$. Then
+\begin{equation}\label{eq:V}
+ V_n(\mathscr L)=\sup_{\psi\in\cA_\gamma(\mathscr L)}
+        \psi\bigl(\Pi_\sa(0)\Pi_\sbb(4^n\be_3)\bigr),
+ \qquad \sup\varnothing=0.
+\end{equation}
+Stationarity means $\psi(\mathscr L^*A)=0$ for every local observable $A$. Here $\cH=\{n:\text{the $n$th program halts}\}$ and $\cN=\N\setminus\cH$. The tile alphabet $B$, check stencil $W$, forbidden-pattern set $\mathsf{Pat}$, reference tiling space $X$ and stripe $s_n$ are as in the cited release. Put
+\[
+ \dev(\mathscr L)=\|\mathscr L^*(\mathsf K_0)-\Lzero^*(\mathsf K_0)\|.
+\]
+For the positive results put $\gamma_*=1/(12|W|)$ and take $0<\gamma\le\gamma_*$. The statements of \cite{robust} used here are the following. For a translation-invariant finite-range $\mathscr L$, Theorem~9.5 (Theorem~C in full) says that, if $\dev(\mathscr L)<3/4-2\gamma$, then every plane-ordered stationary state has majority tiles in $X$ almost surely and $V_n\le1/8+2\gamma<3/16$ for $n\in\cH$. Theorem~9.8 says that, for every $0<\gamma\le\gamma_*$, some $\eps_1>0$ gives $V_n\ge3/8$ for $n\in\cN$ whenever the same single-site Lindbladian $\mathscr N$ of represented strength $\|\mathsf h\|+\frac12\|\sum_jJ_j^\dagger J_j\|\le\eps_1$ is added at every site. Together they give $\{n:V_n>1/4\}=\cN$ at those generators, including $\Lzero$. Proposition~9.9 is stated in the positive proof below.
+
+For a translation-invariant perturbation represented as
+$\mathscr G=\sum_{z\in\Z^4}\tau_z(\sum_{Y\in\mathscr Y}\mathscr G_Y)$,
+where $\mathscr Y$ is a finite set of finite supports and each $\mathscr G_Y$ is a Lindbladian supported on $Y$, define the weighted incident norm by
+\[
+ \|\mathscr G\|_{w,\mathrm{inc}}
+ =\inf_{\text{such representations}}\ \sup_x
+      \sum_{(z,Y):\,x\in z+Y}w(|Y|)\|\mathscr G_Y\|_\diamond.
+\]
+We write $\|\mathscr G\|_{p,\mathrm{inc}}$ when $w(k)=k^p$. An explicit representation gives an upper bound on this norm. Definitions~9.13 and~9.18 of \cite{robust3} also allow Hermiticity-preserving local terms with $\mathscr G_Y^*(1)=0$, so their infimum is at most this one.
+
+\begin{corollary}[Erasure and classical transfer]\label{cor:quantum}
+At the original $\Lzero$, with NEC voting within the planes of $\Z^4$, the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For every $\eps>0$ there is a translation-invariant finite-range classical reset perturbation $\mathscr G$ with $\|\mathscr G\|_{2,\mathrm{inc}}<\eps$ such that every stationary state of $\Lzero+\mathscr G$ gives zero probability to projected letter $\sa$ at every site. Hence $V_n(\Lzero+\mathscr G)=0$ for every $n$ and every ordered-state tolerance $\gamma$, and $\{n:V_n>1/4\}=\varnothing$.
+\item For every $p>2$ and $0<\gamma\le\gamma_*$ there is $\eps_{p,\gamma}>0$ such that every
+\[
+ \mathscr L=\Lzero+\sum_{z\in\Z^4}\sum_{Y\in\mathscr Y}
+                      r_Y(\tau_z\mathcal E_Y-\id),
+ \qquad
+ \sup_x\sum_{(z,Y):\,x\in z+Y}|Y|^p r_Y\le\eps_{p,\gamma},
+\]
+with $\mathscr Y$ a finite set of finite subsets of $\Z^4$, $r_Y\ge0$, and $\mathcal E_Y$ a measure-then-random-update channel as defined below, has $V_n(\mathscr L)\ge3/8$ for every $n\in\cN$ and $V_n(\mathscr L)\le1/8+2\gamma<3/16$ for every $n\in\cH$. Each member has finite range, with no common bound on that range.
+\end{enumerate}
+\end{corollary}
+At this same generator classical cross resets already make all the $V_n$ smaller than any prescribed positive tolerance at every $p<2$ \cite[Proposition~9.23]{robust3}; Corollary~9.24 there turns this into a quadratic ceiling on the fixed-range radius. Part~(i) adds the quadratic endpoint. Part~(ii) transfers the planar bound above two to the stated opportunity class. For general Lindbladians the fixed-range and material-dependent exponential-weight results are \cite[Theorems~9.14 and~9.22]{robust3}.
+
+A measure-then-random-update channel is specified on $Y$ by a stochastic kernel $P_Y(\zeta'\mid\zeta)$ on its computational-basis configurations, realized by Kraus operators
+\[
+ \sqrt{P_Y(\zeta'\mid\zeta)}\,|\zeta'\rangle\langle\zeta|.
+\]
+Thus an opportunity measures the basis and updates by that kernel. Its generator term is $r_Y(\mathcal E_Y-\id)$, and the price in (ii) is the opportunity-rate price $\sup_x\sum_{Y,z\ni x}|Y|^p r_Y$. Both letters and kill bits may be updated by the kernel. Native votes are retained.
+
+\begin{proof}[Proof of (i)]
+Choose one tile $\beta$ with $\pi(\beta)=\sbb$, available in the stripe tiling of \cite{robust}. In every voting plane apply the finite singleton and segment list of Theorem~\ref{thm:A}, resetting each marked support to the product state $(\beta,0)$. This defines a finite-range translation-invariant Lindbladian: a replacement channel minus the identity is a Lindblad generator, with jumps $\sqrt{r_Y}|(\beta,0)^Y\rangle\langle\zeta|$ over the basis inputs $\zeta$. Each term satisfies
+\[
+ \|r_Y(\mathcal R_Y-\id)\|_\diamond\le2r_Y.
+\]
+Take the classical quadratic budget less than $\eps/2$. Its four-dimensional translates are exactly the planar translates in every plane, so the displayed decomposition has price less than $\eps$.
+
+A channel with Kraus operators $\sqrt{P(\zeta'\mid\zeta)}\,|\zeta'\rangle\langle\zeta|$ for a stochastic kernel $P$ on the basis configurations of its support (a deterministic $f$ is the kernel $P(\zeta'\mid\zeta)=\one\{\zeta'=f(\zeta)\}$) has Heisenberg dual $A\mapsto\sum_{\zeta,\zeta'}P(\zeta'\mid\zeta)\langle\zeta'|A|\zeta'\rangle\,|\zeta\rangle\langle\zeta|$ on its support. It therefore maps diagonal observables to diagonal observables and acts on them as the kernel $P$. All native channels and added resets are of this form. Consequently the basis statistics from any quantum input equal the classical statistics from its measured basis law, first in finite volume and then on cylinders in the finite-range volume limit of \cite[Theorem~3, equation~(2.7)]{nvz}. Certify a site when it is known to have tile $\beta$. A reset certifies its whole support. Two certified inputs to a native vote certify its output regardless of the third input. Checks, kill-bit resets and dephasing preserve these letters. The binary process started with no certificates and driven by these votes and writes is therefore a lower bound on the certified tiles, uniformly over every input state. Theorem~\ref{thm:A} gives
+\[
+ \sup_{\rho}\rho_t(\Pi_\sa(v))\longrightarrow0
+ \qquad(t\to\infty)
+\]
+for every site $v$.
+
+Every state stationary in the local-generator sense is invariant for this finite-range semigroup. One direct justification is the short-time local expansion. For a local $A$, finite range and bounded incident term norms give
+\[
+ \|(\mathscr L^*)^j A\|
+ \le\|A\|\prod_{i=0}^{j-1}c(|\supp A|+iq)
+\]
+for fixed $c,q$. To obtain this bound, expand into ordered sequences of local generator terms. A nonzero next term meets the support accumulated along that sequence, which has at most $|\supp A|+iq$ sites after $i$ terms; summing its norm costs at most $c$ per site. Thus the power series converges in norm for $|t|<(cq)^{-1}$, a radius independent of $A$. In finite volume it is the semigroup expansion. The same norm majorant is uniform in the volume, so the limit in \cite[Theorem~3]{nvz} identifies it with the infinite-volume semigroup. Every positive-order coefficient has zero stationary expectation, since each finite power has local support and is the generator image of a local element. Thus the state is invariant for short time; density and iteration give invariance for all times. It follows that every stationary $\psi$ has $\psi(\Pi_\sa(v))=0$. Since the readout projector in \eqref{eq:V} is bounded above by $\Pi_\sa(0)$, (i) follows, including the empty-class convention.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Start in the basis lift of any reference tiling $x\in X$. Every term of $\mathscr L$ is of the form recalled in the proof of (i), so the basis statistics of this evolution at time $t$ are the law of the classical process in which each native clock and each opportunity updates its support by its kernel. In a plane the reference tile is constant. Mark every opportunity at all sites in its intersection with that plane, and at a mark set a binary error indicator to one. Native votes update the indicator by binary NEC. Since two correct inputs force the correct reference tile, this process dominates the wrong-tile indicators for the stochastic kernel, irrespective of its bias or state dependence.
+
+For a fixed plane, grouping equal translated intersections superposes disjoint primitive Poisson clocks into independent planar write families. At a fixed site, intersection can only decrease support cardinality; hence the incident planar $k^p$ rate is at most the full opportunity price. Shared opportunities between different planes do not affect this single-plane comparison. By Theorem~\ref{thm:A}, its uniform wrong-site probability is at most $\rho_*$, where $\rho_*>0$ can be chosen as small as desired by reducing the budget.
+
+We verify both hypotheses of \cite[Proposition~9.9]{robust}. In its notation they are: for all reference tilings, dates and sites, the wrong-site probability is at most $\rho_*$; and for squares $Q_L$ in every plane, the probability of a wrong fraction larger than $2\rho_*$ is at most $\beta_L\to0$, uniformly in those choices. With $\rho_*\le\gamma/(12|W|)$ and kill-drift deviation at most $\gamma/2$, the proposition supplies a plane-ordered stationary state with readout at least $1/2-2\rho_*$ for every $n\in\cN$.
+
+For the second hypothesis, extend the Poisson tapes to negative times. Starting the dominating binary process from zero at times tending to $-\infty$ gives an increasing limit $G_t$. Its marginal is at most $\rho_*$, and it dominates every process started clean at a finite earlier date. In a fixed plane, $G_t$ is a translation-equivariant function of independent tapes indexed by their in-plane translate and type; transverse translate labels are included in the type. The in-plane shift of this product field is ergodic, so the factor $G_t$ is ergodic too. The spatial ergodic theorem gives an almost-sure limiting density at most $\rho_*$. Thus
+\[
+ \Prob\left\{|Q_L|^{-1}\sum_{v\in Q_L}G_t(v)>2\rho_*\right\}\longrightarrow0.
+\]
+Its law is stationary in time and translation invariant between planes, making this estimate uniform in the date and plane. The dominating law is independent of the reference tiling. This proves the second hypothesis; the first is the one-site bound already obtained.
+
+Let $\mathsf K_0$ be the local kill-bit projector. Since a stochastic opportunity has adjoint norm at most one,
+\[
+ \dev(\mathscr L)=\|\mathscr L^*(\mathsf K_0)-\Lzero^*(\mathsf K_0)\|
+ \le2\sum_{Y,z:\,0\in z+Y}r_Y\le2\eps_{p,\gamma}.
+\]
+Choose $\rho_*\le\min\{1/16,\gamma/(12|W|)\}$ and then a budget that gives this marginal and $2\eps_{p,\gamma}\le\gamma/2$. Proposition~9.9 yields $V_n\ge1/2-2\rho_*\ge3/8$ for nonhalting $n$.
+
+Finally \cite[Theorem~9.5, Theorem~C in full]{robust} applies because $\dev(\mathscr L)\le\gamma/2<3/4-2\gamma$ and gives $V_n\le1/8+2\gamma<3/16$ for halting $n$. This proves (ii), and also Corollary~\ref{cor:intro}.
+\end{proof}

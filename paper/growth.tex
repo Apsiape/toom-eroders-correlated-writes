@@ -1,0 +1,48 @@
+\section{Growing a cube from a finite seed}\label{sec:growth}
+We now remove the ideal pins. Fix the rates from Section~\ref{sec:interface}, along with $b=\lceil\kappa T\rceil$, $h=\lfloor vT\rfloor$ and $n=\lfloor\zeta T\rfloor$ for each integer stage duration $T$.
+
+\begin{lemma}[Growth through the coordinate directions]\label{lem:grow}
+An initially full cube of sufficiently large side $W$ produces, at a deterministic date of order $W$, a prescribed full cube of side at least $(1+c_1)W$, except with probability $CW^{d-1}e^{-c_2 W}$. The estimate holds for both clocks, uniformly over the exterior and the incoming history.
+\end{lemma}
+\begin{proof}
+Consider a full integer box $\prod_{j=1}^d[l_j,r_j]$ whose sides are comparable to $T$ and at least $2T$. In a stage along axis one, apply Lemma~\ref{lem:retreat} to each line in that direction. Except with probability $CT^{d-1}e^{-cT}$ every line retains $[l_1,r_1-b]$ throughout the stage. In particular all sites on its face $x_1=l_1$ are actual anchors.
+
+For every transverse position with $l_j\le x_j\le r_j-n$, $j>1$, use the patch of $n^{d-1}$ lines extending in the positive transverse directions from that position. Its terminal line is the selected one, and all its anchors lie on the face. Define the ideal experiment on the physical clocks whether or not the anchors survive. On the persistence event every certification is valid by monotonicity, even if we discard all unused writes. A union bound over patches and failed anchors shows that at time $T$ the occupied region contains
+\[
+ [l_1-h,r_1-b]\ \times\ \prod_{j=2}^d [l_j,r_j-n],
+\]
+except with probability $CT^{d-1}e^{-cT}$. The estimate uses the unconditional ideal-patch bound. Conditioning it on anchor survival would change the clock law.
+
+From a cube of side $W$ use $T=\lfloor W/4\rfloor$ in each of $d$ successive stages, one per axis, using fresh increments each time. An active side gains $h-b$, and each transverse side loses $n$. The intermediate sides are at most $W+h$ and at least $W-(d-1)n\ge2T$ for large $W$, since $h>b$ and $(d-1)\zeta<v-\kappa<1$. The lower corner of the final cube has shifted by $-h$ in every coordinate. Its side is
+\[
+ W'=W+h-b-(d-1)n\ge(1+c_1)W
+\]
+for large $W$ and some $c_1>0$, by the strict inequality $v-\kappa-(d-1)\zeta>0$. Summing the conditional stage failure bounds proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:dimension} and~\ref{thm:A}]
+From an initial side $W_0$ the successful geometry specifies deterministic sizes $W_m$, translations and elapsed times $t_m$. Given a full seed, the probability of any failed cycle through any finite stage is at most
+\[
+ R(W_0)=\sum_{m\ge0}C W_m^{d-1}e^{-c_2 W_m}\longrightarrow0
+ \quad (W_0\to\infty),
+\]
+since $W_m\ge(1+c_1)^mW_0$. It remains to obtain a seed whose eventual cube contains the observation site.
+
+In continuous time a singleton write and no vote by time one guarantee that site is occupied at time one. These independent site events have probability $e^{-1}(1-e^{-a})>0$. In synchronous time require a singleton write in $(0,1)$ on every site of the seed cube and of its translate by $\be_1$. Then every target has both itself and its eastern neighbor one before the first vote and remains one just afterwards. In either clock a prescribed $W_0$-cube thus has a sufficient seed event of probability $q(W_0)>0$ independent of the initial state. Disjoint enlarged seed supports give independent events.
+
+At stage $m$ exactly $W_m^d$ initial translations put the origin in the prescribed final cube. They form a cube of translations of side $W_m$. Choose a grid therein with spacing $W_0+1$ in every direction, yielding $N_m\to\infty$ disjoint enlarged supports at fixed $W_0$. The chance that none qualifies at time one is $(1-q(W_0))^{N_m}$. If one qualifies, select the earliest in a fixed ordering, using only marks up to time one. Its future success has conditional probability at least $1-R(W_0)$, regardless of its position and exterior. Consequently
+\[
+ \liminf_{m\to\infty}\Prob_0\{\eta_{1+t_m}(0)=1\}\ge1-R(W_0).
+\]
+In continuous time the one-write law from zero increases in stochastic order with elapsed time. In synchronous time the post-vote laws starting from zero increase in stochastic order by iteration of the same monotone one-step kernel, and only one-writes occur between votes. The subsequence estimate thus bounds the full late-time liminf. Send $W_0$ to infinity with the rates held fixed. Spatial translation invariance gives uniformity in the observation site, comparison with zero gives uniformity in the start, and a finite union bound gives local convergence to all ones.
+
+The combined price is less than $\eps$ by \eqref{eq:cost} and the singleton allocation. The construction for each $0<p<d$ used the maximum in a box and the endpoint construction used critical directed passage. For $p\le0$ compare with any exponent in $(0,d)$, since the price only decreases. Together with Section~\ref{sec:stability} this proves the dimension law and the planar continuous-time theorem.
+\end{proof}
+
+\subsection{A crossing pair below the planar threshold}
+For $0<p<2$, apply the two-segment estimate \eqref{eq:AB} below with $\delta_k=k^{-p/2}$. Its incident $k^p$ price is
+\[
+ 2\delta_k k^{p-1}=2k^{p/2-1}\longrightarrow0,
+ \qquad k\delta_k=k^{1-p/2}\longrightarrow\infty.
+\]
+Thus one crossing pair in a sufficiently large window fills the target with probability tending to one while its rate price tends to zero. For $p\le0$ the same failure follows by comparing with any fixed exponent in $(0,2)$. The cube construction above gives the stronger late-time conclusion for every $p<2$. At $p=2$, the critical construction instead distributes its price over many lengths so that successive segments cooperate along a moving interface.

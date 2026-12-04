@@ -1,0 +1,112 @@
+\section{Fast passage along a growing face}\label{sec:interface}
+Fix $d\ge2$ and a budget $\eps>0$. Give independent singleton one-writes a rate $a$ with $0<a<\eps/2$. We construct one bounded segment law for all $d$ axis directions; all primitive clocks are independent.
+
+\subsection{Singletons slow the retreating end}
+\begin{lemma}[Retreat speed]\label{lem:retreat}
+There is $\kappa<1$ such that an initially occupied axis interval of length greater than $b=\lceil\kappa T\rceil$ keeps all but its easternmost $b$ sites occupied throughout $[0,T]$, except with probability at most $Ce^{-cT}$. The bound holds in either clock with the transverse inputs and eastern exterior fixed at zero and only rate-$a$ singleton writes retained. A synchronous stage starts just after a vote and has integer duration.
+\end{lemma}
+\begin{proof}
+Orient the line from west to east. An occupied site survives whenever its eastern neighbor is occupied, so first losses proceed east to west. Consider continuous time. After the first loss at $x+\be_1$, the site $x$ is still one. Let $A$ be its first subsequent vote wait. If the last event at $x+\be_1$ in this interval was a singleton write, that neighbor is one at this vote, so $x$ cannot yet lose. Let $E$ be this event and let $A'$ be the next vote wait at $x$. The first-loss delay at $x$ is at least
+\begin{equation}\label{eq:delay}
+ D_a=A+\one_EA',\qquad \E D_a=1+\frac{a}{2+a}>1.
+\end{equation}
+Both waits are rate-one exponentials. Conditional on $A$, the probability of $E$ is
+\[
+ \frac{a}{1+a}\bigl(1-e^{-(1+a)A}\bigr),
+\]
+since the eastern site's last vote-or-write event is a write with probability $a/(1+a)$ when such an event occurs. Integrating gives $\Prob(E)=a/(2+a)$, and $A'$ is fresh and independent.
+
+Count $A'$ only on $E$. All randomness counted for this lower delay is observable by the next first loss. In a finite pinned interval every first loss occurs almost surely, since an appropriate sequence of votes without writes clears it with a positive probability in each fixed trial interval. The strong Markov property at successive first losses gives independent copies of $D_a$ as lower bounds on successive interior delays. In synchronous time west is still one when east first loses, because both were one just before that vote. A singleton write on east before the next vote guarantees a further tick of delay. Thus the lower delay is $D_{\rm s}=1+\operatorname{Bernoulli}(1-e^{-a})$, of mean $2-e^{-a}$. It is measurable by the next first loss, and independent increments at successive integer stopping times make these lower delays independent. A sufficiently long write-free run clears the pinned interval, so all first losses occur almost surely here too. For either law $D=D_a$ or $D=D_{\rm s}$, choose a common speed
+\[
+ \max\{1/\E D_a,1/\E D_{\rm s}\}<\kappa<1.
+\]
+To reach the part left of the rightmost $b$ sites requires at least $b$ interior delays. For sufficiently small $\theta>0$,
+\[
+ \Prob\left\{\sum_{i=1}^bD_i\le T\right\}
+ \le e^{\theta T}(\E e^{-\theta D})^b\le Ce^{-cT},
+\]
+because the derivative at zero of the logarithm of the right side divided by $T$ is $1-\kappa\E D<0$. Keeping no segment writes and imposing zero exterior only decreases occupation. Permuting the axes gives the estimate in every orientation, conditionally on each past with the stated initial interval.
+\end{proof}
+
+\subsection{Realizing passage weights by Poisson segments}
+Let $J$ be bounded, nonnegative and integer valued with $\Prob(J\ge1)\le1/2$. For every orientation and translate, give the segment of $2w$ consecutive sites the rate
+\begin{equation}\label{eq:rates}
+ A_w=-\log\Prob(J<w),\qquad r_{2w}=(A_w-A_{w+1})/w,\quad w\ge1 .
+\end{equation}
+At frontier coordinate $f$ the $w$ left endpoints $f-u$, $w\le u\le2w-1$, are exactly those whose $2w$-segment covers $[f-w,f]$. In a fresh unit interval let the offer be the largest such $w$ for which a designated segment rings, or zero. Its probability of being less than $w$ is $\exp(-\sum_{j\ge w}jr_{2j})=e^{-A_w}$. For $p>0$, finite summation by parts gives the price
+\begin{align}
+ d\sum_{w\ge1}(2w)^{p+1}r_{2w}
+ &=d2^{p+1}\sum_{w\ge1}[w^p-(w-1)^p]A_w \notag\\
+ &\le d2^{p+2}\E J^p .\label{eq:cost}
+\end{align}
+Indeed $-\log(1-z)\le2z$ for $0\le z\le1/2$, and summing the tail of $J$ against these differences gives its moment. The $w$ available translates at each frontier account for a power of the length.
+
+Let $\mathcal L_n$ be the maximum sum of i.i.d.\ nonnegative vertex weights along positive-coordinate unit-step paths between opposite corners of $[1,n]^d\cap\Z^d$, including both endpoints. Given $M_0>0$ and $0<p\le d$, we will obtain a bounded $J$ at price less than $\eps-a$ such that
+\begin{equation}\label{eq:tile}
+ \E\mathcal L_m(J)>M_0m
+\end{equation}
+for a finite tile side $m$.
+
+\paragraph{Below the dimension.}
+Take $\alpha\in(p,d)$ and $\Prob(X>t)=t^{-\alpha}$ for $t\ge1$. For $J'=\lfloor X/M\rfloor$ the $p$th moment is bounded by $\E X^p/M^p$. Choose $M$ so that this pays less than $\eps-a$ in \eqref{eq:cost} and $\Prob(J'\ge1)\le1/2$. Every vertex in the box belongs to a corner-to-corner path. The probability that the largest $X$ in the box exceeds $n^{d/\alpha}$ is $1-(1-n^{-d})^{n^d}\ge1-e^{-1}$. Thus $\E\mathcal L_n(J')/n$ is at least $(1-e^{-1})\lfloor n^{d/\alpha}/M\rfloor/n$, which diverges. This argument also applies when $X$ has infinite mean.
+
+\paragraph{At the dimension.}
+Take $\Prob(X>t)\sim t^{-d}(\log t)^{-\beta}$, $1<\beta<(d+1)/2$. Tail integration gives $\E X^d<\infty$. For $d=2$, Ganguly--Ginsburg--Nam \cite[Theorem~5 and Section~4.4, Proposition~4.7]{ggn} give almost sure divergent normalized passage. Their quantitative lower bound has order $n(\log n)^{3/4-\beta/2}/\log\log n$ with failure probability at most $\exp[-(\log n)^{97}]$ for large $n$.
+
+For $d\ge3$ total instability at $p=d$ rests on an imported higher-dimensional theorem. Ganguly--Ginsburg--Nam, arXiv version~3 (\textquotedblleft Final version, to appear in Annals of Probability\textquotedblright), state Theorem~7.5 on $\Z^{d'+1}$. Put $d'=d-1$. For $\Prob(X>t)\sim C t^{-(d'+1)}(\log t)^{-\beta}$ and $1<\beta<(d'+2)/2$ their statement, in their zero-based box convention, gives
+\[
+ \Prob\!\left\{\mathcal L_{n+1}(X)\ge
+       \frac{n(\log n)^{(d'+2)/(2(d'+1))-\beta/(d'+1)}}{\log\log n}\right\}
+       \ge1-e^{-(\log n)^{97}} .
+\]
+In particular $\mathcal L_n/n\to\infty$ almost surely. They specify the proof as \textquotedblleft the same proof\textquotedblright\ as in the planar case. The exponent is that of their Theorem~7.1 minus $\beta/(d'+1)$. For Theorem~7.1 they specify \textquotedblleft a straightforward modification of our techniques\textquotedblright. Their box starts at zero, a shift of one in side length. Independently, the unrefereed preprint of 18 November 2026 by Baslingker--Spivak--Vir\'ag \cite[Theorem~4 and Section~6]{bsv} gives a written higher-dimensional proof. For a nonnegative lattice weight law $\nu$ and box dimension $q\ge2$, its lower bound is
+\[
+ \lim_{n\to\infty}\frac{\E\mathcal L_n(\nu)}{n}
+ \ge c_q\left(\int_0^\infty
+       \nu((t,\infty))^{2/(q+1)}t^{(q-1)/(q+1)}\dd t\right)^{(q+1)/(2q)} .
+\]
+Their lattice paths join the lower and upper corners of $[1,n]^q$, and the bound allows an infinite integral. For $q=d$ the integrand is asymptotic to $t^{-1}(\log t)^{-2\beta/(d+1)}$, so the integral diverges. Either theorem supplies the needed input $\sup_n\E\mathcal L_n(X)/n=\infty$ (by Fatou's lemma for the almost sure statement).
+
+Choose $M$ large enough that $J'=\lfloor X/M\rfloor$ pays less than $\eps-a$ in \eqref{eq:cost} with $p=d$ and $\Prob(J'\ge1)\le1/2$. A path has $d(n-1)+1$ vertices, so rounding loses at most $dn$ after scaling the weights by $1/M$. Normalized expected passage for $J'$ is still unbounded.
+
+\paragraph{One finite list of rates.}
+In either case first choose $m$ with $\E\mathcal L_m(J')>M_0m$, then truncate $J=\min(J',w_{\max})$ at a finite $w_{\max}$. Monotone convergence on the fixed box gives \eqref{eq:tile} for large enough $w_{\max}$, and truncation decreases cost. Place $\lfloor n/m\rfloor$ disjoint $m$-cubes on the diagonal of $[1,n]^d$. Their maximizing paths can be joined by positive steps, retaining every tile weight because the cubes are disjoint and intermediate weights nonnegative. The tile values are independent, bounded and have mean greater than $M_0m$. For all large $n$ their mean sum exceeds $M_0n/2$ by a linear margin. Hoeffding's inequality gives
+\begin{equation}\label{eq:depth}
+ \Prob\{\mathcal L_n(J)<M_0 n/2\}\le Ce^{-cn}.
+\end{equation}
+The constants may depend on $m,J$. Once chosen, this list works at every subsequent box size.
+
+\subsection{From passage weights to persistent sites}
+Pin occupied anchors at coordinate zero on an array of parallel $\be_1$-lines. Index the lines by $u\in[1,n]^{d-1}$ in the negative transverse directions. A positive transverse neighbor has index $u-\be_j$ in the array. Depth increases to the west up to a cap $h$. Each line performs $n$ rounds. An index $z=(i,u)$ has $d$ coordinates. Let $H_z,C_z$ be depth and completion time at the end of the round. Both are zero when any coordinate of $z$ is zero.
+
+Write $s=H_{i-1,u}$ and $B=\max_{y\prec z}H_y$, where $y\prec z$ means a one-step predecessor. If $B>s$, choose a transverse predecessor attaining $B$ by a fixed tie rule. Copy levels $s+1,\ldots,B$ successively. A copy at level $l$ uses the first vote strictly after both the preceding local level is ready and the chosen transverse line has \emph{first certified} $l$. For the first local prerequisite use $C_{i-1,u}$. The eastern site at depth $l-1$ and the transverse neighbor at depth $l$ support the copy. Afterwards the new one and its eastern neighbor keep it occupied. In synchronous time the prerequisites are integer dates and each copy takes one further tick.
+
+At the later of copy completion and all predecessor completions, start a unit segment window at depth $B$ on this line. Use its largest designated offer $J_z$. At the end $C_z$ of the window record depth
+\begin{equation}\label{eq:H}
+ H_z=\min(h,B+J_z).
+\end{equation}
+The chosen mark writes the whole new interval at once. Each new site is supported from the east back to the old interval and the anchor, including at a synchronous vote ending the window. Record the end as the first certification date for these jumped levels. The window costs one unit even when it gives no new level.
+
+Generate whole lines in increasing order of $|u|_1$. Each attained level is certified exactly once, by copy or by jump, and only levels above the current depth are copied. Thus each copy probes an unused site's vote tape at a time determined by the predecessor lines, earlier local levels and earlier offers. Its continuous-time wait is a fresh mean-one exponential. Segment windows on a line are disjoint and their start times and locations use exposed data only. Conditional on predecessor lines, reveal each new copy tape and then the chosen segment increments. The strong Markov property for the line's segment processes holds also in the filtration enlarged by independent vote tapes. Each offer therefore has conditional law $J$, independent of preceding data. This sequential construction has the law of i.i.d.\ offers and an independent array $E_{z,l}$ of mean-one exponential copy waits, with unused entries supplied independently. Synchronously set $E_{z,l}=1$. The offers alone determine the depth table, selected predecessors and required copies. Induction in \eqref{eq:H} gives terminal depth $\min(h,\mathcal L_n(J))$: this is the capped passage recursion, and a path starting on a boundary can be extended to start at the lower corner because weights are nonnegative.
+
+\begin{lemma}[Physical completion time]\label{lem:time}
+Write $z_*=(n,\ldots,n)$. For $0<v<1$, $h$ large and $n/h$ sufficiently small, the continuous-time probability of $C_{z_*}>h/v$ is at most $Ce^{-ch}$ conditionally on all offers. Synchronously $C_{z_*}\le h+2dn+2$.
+\end{lemma}
+\begin{proof}
+On $[0,n]^d\times[0,h]$ fill in the unused waits, including at the boundary. Define
+\[
+ Q(z,l)=|z|_1+\max_{\pi:(0,0)\nearrow(z,l)}
+                         \sum_{(y,k)\in\pi}E_{y,k},
+\]
+using positive unit steps and both endpoint weights. Thus $Q(z,l)\ge Q(z,l-1)+E_{z,l}$ and $Q(z,l)\ge1+Q(y,l)+E_{z,l}$ for $y\prec z$. Induct on epochs, then on copy levels. We show that $C_z\le1+Q(z,H_z)$ and each $l\le H_z$ is first certified by $1+Q(z,l)$. A level copied in this epoch is ready by $Q(z,l)$.
+
+The boundary values satisfy the claims. For the first copy the previous local completion is at most $1+Q((i-1,u),s)\le Q(z,s)$. Further copies use the stronger bound at the preceding level. The transverse prerequisite is at most $1+Q(y,l)$ by induction. The two recursion inequalities absorb the copy wait from either prerequisite. After copies, every parent completion is at most $1+Q(y,H_y)\le Q(z,B)$, also when no copy was required. Hence the window ends by $1+Q(z,B)$. This bounds both completion and every newly jumped level, since $l\ge B$ there. Previously acquired levels retain the bound by monotonicity of $Q$. This proves the induction, including rounds after reaching the cap.
+
+A path to $(z_*,h)$ uses $h+dn+1$ distinct entries. There are at most $\binom{h+dn}{dn}d^{dn}$ paths. The logarithm of this bound divided by $h$ tends to zero as $n/h\to0$, by $\binom Nk\le(eN/k)^k$. Conditional on all offers each fixed path has independent waits. For $0<\theta<1$, the probability that its sum plus $dn+1$ exceeds $h/v$ is at most
+\[
+ e^{-\theta(h/v-dn-1)}(1-\theta)^{-(h+dn+1)} .
+\]
+Choose $\theta$ so small that $-\theta/v-\log(1-\theta)<0$, then take $n/h$ small enough that the path-count entropy and the remaining terms proportional to $n/h$ fit in the strict margin. A union bound proves the continuous-time estimate. When all waits equal one, $1+Q(z_*,h)=h+2dn+2$ directly.
+\end{proof}
+
+Choose $\kappa<v<1$ and $\zeta>0$ so small that $(d-1)\zeta<v-\kappa$, $v+2d\zeta<1$ and Lemma~\ref{lem:time} applies for $n=\lfloor\zeta T\rfloor$, $h=\lfloor vT\rfloor$ and large $T$. With $M_0=4(v+1)/\zeta$ fix the bounded law above. Then $M_0n/2>h$, $h/v\le T$ and $h+2dn+2\le T$ for large integer $T$. By \eqref{eq:depth} and Lemma~\ref{lem:time} the terminal line reaches depth $h$ by time $T$ except with probability $Ce^{-cT}$ in either clock.

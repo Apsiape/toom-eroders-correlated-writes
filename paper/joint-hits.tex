@@ -1,0 +1,53 @@
+\section{Joint cell hits do not characterize stability}\label{sec:hits}
+We prove Theorem~\ref{thm:B} using fault laws independent of the votes. Choose any sequence $\delta_k\downarrow0$ with $k\delta_k\to\infty$, and set $\lambda_k=\delta_k/k^2$.
+
+\subsection{Two unstable laws with small isolated-event influence}
+In law A, every translate of a horizontal length-$k$ segment and every translate of a vertical length-$k$ segment has rate $\lambda_k$. In law B, a single shape has that rate: it is the union of a horizontal segment starting at $(0,0)$ and a vertical segment starting at $(k^2,k^2)$. Both laws have finite incident intensity and belong to $\mathscr C$.
+
+An isolated horizontal segment stays on its row and loses sites from its eastern end. While its current length is $l$, the next loss waits a mean-one time; there is no possible birth off the row or at its western end. Its expected space-time volume is therefore $\sum_{l=1}^k l=k(k+1)/2$. The vertical result follows by symmetry. The separated arms in one B event cannot cooperate in an update, so their isolated volumes add. By translation summation, the rate times isolated-event influence at the origin in either law is
+\begin{equation}\label{eq:isolated}
+ 2\lambda_k\frac{k(k+1)}2
+          =\delta_k(1+1/k)\longrightarrow0.
+\end{equation}
+
+Nevertheless, their actual errors tend to one. Put $H=\lfloor k/100\rfloor$. During $[0,H]$, seek a horizontal segment at ordinate $1,\ldots,H$ starting at abscissa $-2H,\ldots,-H-1$, and a vertical segment with these coordinates exchanged. There are $H^2$ translates for each role. For A the roles use different orientation clocks. For B they use disjoint lists of shape translates because of the displacement $(k^2,k^2)$. Thus both searches use independent clocks, and the chance of missing at least one role is at most $2e^{-\lambda_kH^3}$.
+
+Select the first mark in each list using only write marks. Their row and column intersect northeast of the origin. Each arm covers from coordinate zero to at least $65H$ along its direction. Losing a protected side before observation at $9H$ requires ordered votes on at least $64H$ distinct sites. Indeed, first loss proceeds from the distant end, so the earliest necessary chain is bounded below by a sum of $64H$ independent rate-one exponentials. Its negative exponential moment at one bounds the side-loss probability by $2e^{9H}2^{-64H}$, after a union bound over the arms.
+
+From time $H$, use the north and east sides as ideal pins and certify each interior site at its first vote after its two predecessors are certified. The waits are independent rate-one exponentials: expose sites in decreasing coordinate sum, so a site's prerequisite time does not inspect its vote tape. Completion at the origin is the maximum over directed stopped paths of at most $2H$ waits. The stopped direction words are prefix-free, giving at most $2^{2H}$ paths. Each path has exponential moment at $1/2$ at most $2^{2H}$, hence failure to fill in $8H$ has probability at most $2^{4H}e^{-4H}$. The pinned experiment is evaluated without conditioning on side persistence and combined with the side estimate by a union bound. Hence in both laws
+\begin{equation}\label{eq:AB}
+ \Prob_0\{\eta_{9H}(0)=1\}
+ \ge1-2e^{-\lambda_kH^3}
+       -2e^{-(64\log2-9)H}-e^{-(4-4\log2)H}
+ \longrightarrow1.
+\end{equation}
+This is an asymptotic bound: $\lambda_kH^3\sim\delta_k k/10^6$, so the search estimate is informative only when $\delta_k k\gg10^6$. For example, $\delta_k=k^{-1/2}$ requires $k$ much larger than $10^{12}$ on this estimate.
+
+\subsection{A stable law with larger joint-hit probabilities}
+One unit cell is hit in either A or B with probability
+\[
+ a_k=1-e^{-2k\lambda_k}\longrightarrow0.
+\]
+Choose a finite spatial coloring with $D_k$ colors such that no single translate covers two distinct sites of one color. For example, residues modulo $k^2+k+1$ in each coordinate work for both laws. Distinct unit slabs use independent Poisson increments. In any nonempty finite $S$, some color contains at least $|S|/D_k$ cells, whose hitting clocks are mutually independent. With $q_k=a_k^{1/D_k}<1$ this gives, simultaneously for both laws,
+\begin{equation}\label{eq:array}
+ \pi(S)\le\min\{a_k,q_k^{|S|}\}
+          \le\sqrt{a_k}\,(\sqrt{q_k})^{|S|}.
+\end{equation}
+The first bound also follows at a single arbitrarily selected cell; the second is $\min(u,v)\le\sqrt{uv}$.
+
+Sample one Bernoulli gate with probability $g_k=\sqrt{a_k}$ of being open, and keep it for every site and every time. A closed gate supplies no faults. An open gate supplies independent singleton Poisson clocks of finite rate $s_k\ge1/a_k$, chosen so large that $b_k=1-e^{-s_k}\ge\sqrt{q_k}$. This defines a spatially translation-invariant law $\nu_k$, independent of votes. For $S\ne\varnothing$,
+\begin{equation}\label{eq:gate}
+ \pi_{\nu_k}(S)=g_k b_k^{|S|},\qquad
+ \err(\nu_k)\le g_k\longrightarrow0.
+\end{equation}
+The error bound holds for every content rule, since the clean zero process remains zero on the closed-gate event. Moreover $\pi_{\nu_k}(S)\le b_k^{|S|}$ with $b_k<1$, so $\nu_k$ belongs to every class $\mathscr C$ in the statement. The product-bound parameter may depend on $k$.
+
+Equations \eqref{eq:array}--\eqref{eq:gate} show that $\nu_k$ dominates every nonempty coordinate of either unstable law. The empty coordinate is one for all laws. Taking A as $\mu_k$ proves the sequence assertion of Theorem~\ref{thm:B}; B gives a second witness with one disconnected shape. For comparison, the gate's unconditional rate times isolated singleton influence is $g_ks_k\ge1/g_k\to\infty$, whereas its error tends to zero.
+
+\begin{proof}[Proof of the functional assertion in Theorem~\ref{thm:B}]
+Suppose a coordinatewise nondecreasing functional $\Theta$ satisfied, for every sequence in $\mathscr C$,
+\[
+ \err(\mu_k)\to0\quad\Longleftrightarrow\quad\Theta(\mu_k)\to0.
+\]
+On the stable gates, $\Theta(\nu_k)\to0$. Coordinatewise domination then gives $0\le\Theta(\mu_k)\le\Theta(\nu_k)\to0$, contradicting \eqref{eq:AB}. Formulas built using the stipulated nonnegative sums, suprema and nondecreasing functions are all monotone for this coordinate order, irrespective of how their fixed weights depend on $S$. This proves the assertion even with an arbitrary fixed weight for each individual finite set.
+\end{proof}

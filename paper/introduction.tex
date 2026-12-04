@@ -1,0 +1,126 @@
+\section{How correlated may writes be?}\label{sec:intro}
+How rarely must a write that changes many sites occur for a voting rule to retain a bit? Toom's sparse-error theorem bounds the chance that prescribed sites all fail. A single write can hit them all. In the plane our corner rule $F_2$ (Section~1.1) is Toom's north-east-centre (NEC) majority.
+
+Charge a $k$-site write $k^p$ at each site it touches. For $p>d$, every synchronous binary monotone eroder of finite one-islands on $\Z^d$ retains its zero phase when the incident charge is small. For $d\ge2$ the corner rule attains this bound in both clocks. At $p=d$, using a critical last-passage theorem \cite{ggn,bsv}, finitely many segment lengths suffice to turn its zero phase locally into all ones. Its one phase is stable for every $p>2$ in both clocks, by comparison with planar NEC. Its zero phase sets the two-phase exponent.
+
+The arguments do not reach continuous-time stability outside the block-comparison class, or the exact thresholds of eroder phases other than planar NEC's and the zero phase of $F_d$. For $d\ge3$ the one phase of $F_d$ has only the upper bound two, and phases below the dimension bound are not classified. Nor do they reach a higher-dimensional joint-hit theorem, criteria beyond monotone joint-hit functionals, or general coherent or signed Lindbladian perturbations at $k^p$ for $p\ge2$. Fixed range and one exponential weight are treated in \cite{robust3}.
+
+Two counts explain the dimension. An error leaves a connected trace in $d+1$ space-time coordinates. A write hit at $m$ distinct cells along that trace can be counted from any one of them, saving a factor of $m$. In the reverse direction, a growing face has $d-1$ transverse coordinates. Together with the round number they index $d$-dimensional directed last passage. At the critical moment, arbitrarily cheap segments can buy arbitrarily fast passage. The two counts become critical at the same power.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.61\textwidth}@{}}
+\toprule
+Fault assumption or price & Memory behavior and mechanism\\
+\midrule
+Product-bounded synchronous errors & Stability of the eroding phase by Toom's theorem.\\[.3em]
+One-island eroder, synchronous, $p>d$ & Uniform zero-phase stability.  All finite shapes allowed. Each distinct contour sink must be covered.\\[.3em]
+Rate-one block comparison, $p>d$ & Rare failures of local clock tests add to the contour count.\\[.3em]
+$F_d$ about zero, $p<d$ & Total instability in either clock by the largest weight in a patch.\\[.3em]
+$F_d$ about zero, $p=d$ & Total instability in either clock by critical passage \cite{ggn,bsv}.\\[.3em]
+$F_d$ about one, $p>2$ & A planar NEC comparison controls zeros in each coordinate slice.\\
+\bottomrule
+\end{tabular}
+\caption{Product-bounded faults and the dimension law for instantaneous independent Poisson writes. The last three rows apply for $d\ge2$ in either clock.}\label{tab:landscape}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\begin{scope}
+\draw[gray,step=.75] (0,0) grid (3,2.25);
+\draw[line width=1.6pt] (0,2.25)--(.75,2.25)--(.75,1.5)--(1.5,1.5)--(1.5,.75)--(2.25,.75)--(2.25,0);
+\draw[dashed,blue!70!black,thick] (.75,1.5)--(1.5,1.5)--(3,1.5);
+\foreach \x in {.75,1.5,3}{\fill[blue!70!black] (\x,1.5) circle (.10);}
+\node[align=center] at (1.5,-.85) {space-time trace\\two visited cells of one write};
+\end{scope}
+\begin{scope}[shift={(8,0)}]
+\fill[blue!10] (1.6,0) rectangle (3.3,2.25);
+\draw[thick] (1.6,0)--(1.6,2.25);
+\foreach \x/\y in {.9/.35,.2/.9,.65/1.45}{
+\draw[very thick,blue!70!black] (\x,\y)--(2.25,\y);}
+\draw[->] (1.5,2)--(.3,2);
+\node[align=center] at (1.6,-.85) {growing face\\segments extend occupied lines};
+\end{scope}
+\end{tikzpicture}
+\caption{Two counts behind the threshold. Left, the trace can use either visited cell as a representative of the dashed write. Right, a segment reaches back to an occupied interval. Neighboring lines copy the new levels at later votes.}\label{fig:mechanisms}
+\end{figure}
+
+\subsection{The process and the rate balls}
+A binary monotone rule has a finite neighborhood, is translation invariant and increasing in its inputs, and fixes both constant configurations. It is an \emph{eroder about zero} if every finite island of ones disappears after finitely many synchronous updates. Exchange the bits for erosion about one. A minimal one-set $A$ forces output one when all its sites carry one, and no proper subset does. The local map is the OR of the ANDs over these sets. By Toom's criterion the rule erodes finite zero-islands precisely when the convex hulls of its minimal one-sets have empty common intersection \cite[Proposition~3]{sst}. Exchanging bits gives the dual criterion for one-islands in terms of minimal zero-sets. We call zero good when studying one-islands and complement to the good-one contour convention in Section~\ref{sec:stability}. For binary monotone rules on $\Z^d$, erosion of one-islands is equivalent to synchronous stability about zero under faults satisfying $\Prob(S\subset F)\le q^{|S|}$ for every finite space-time set $S$, with error tending to zero as $q\downarrow0$ \cite[Section~IV]{toom}\cite[Definitions~1--2 and Proposition~8]{gt}.
+
+In the synchronous process all sites vote at the positive integers using the common pre-vote configuration. Poisson writes arrive between votes almost surely. In continuous time each site votes at the rings of its own independent rate-one Poisson clock. Define $F_d$ by
+\[
+ F_d(\eta)(x)=\one\!\left\{\eta(x)+\sum_{j=1}^d\eta(x+\be_j)\ge2\right\}.
+\]
+For each nonempty finite shape $Y\subset\Z^d$, taken up to translation, and each translate $z+Y$, an independent Poisson clock of rate $r_Y$ supplies a write. These clocks are independent of the vote clocks. A write replaces the bits on its support by arbitrary contents, which may depend on the whole past. All-one contents dominate every such rule by attractiveness.
+
+For a positive weight $w$ define the incident price
+\begin{equation}\label{eq:price}
+ \|r\|_w=\sup_{x\in\Z^d}\sum_{Y,z:\,x\in z+Y}w(|Y|)r_Y
+          =\sum_Y |Y|w(|Y|)r_Y.
+\end{equation}
+The price is assumed finite, and the diameter is unpriced. At $w_p(k)=k^p$ it is $\sum_Y|Y|^{p+1}r_Y$. Rates have finite incident total intensity, $\sum_Y|Y|r_Y<\infty$. Starting from all zero, put
+\begin{equation}\label{eq:error}
+ \err(r)=\sup_{x\in\Z^d,\,t\ge0,\,\text{content rules}}
+                 \Prob\{\eta_t(x)\ne0\}.
+\end{equation}
+The zero phase is \emph{stable at $w$} if
+\begin{equation}\label{eq:stable}
+ \lim_{\eps\downarrow0}\ \sup_{\|r\|_w\le\eps}\err(r)=0;
+\end{equation}
+it is \emph{unstable at $w$} otherwise. It is \emph{totally unstable at $w$} if, for every $\eps,\delta>0$, some $r$ with $\|r\|_w\le\eps$, with all-one contents, makes every site equal to one with probability at least $1-\delta$ for all $t\ge t_0$ with one $t_0$ uniform over sites and initial configurations. All these definitions concern the infinite lattice.
+
+For each rule and clock the threshold is $p_*^{(i)}=\inf\{p:\text{phase }i\text{ is stable at }w_p\}$, using bit exchange for phase one. The balls decrease as $p$ increases. The upper bound applies in every dimension, and the sharp example starts in dimension two.
+\begin{mainthm}[Dimension law]\label{thm:dimension}
+\emph{(U-s)} For $d\ge1$ and $p>d$, every synchronous binary monotone eroder of finite one-islands on $\Z^d$ is stable about zero. The bound is uniform over the ball, sites, all real times and adaptive contents for the given rule, $d$ and $p$.
+
+\emph{(U-c)} The same holds in rate-one continuous time for every rule in Definition~\ref{def:block}, including $F_d$ for $d\ge2$.
+
+\emph{(L)} For $d\ge2$, $F_d$ erodes both island types. In each clock $p_*^{(0)}=d$. Below $d$ the zero phase is totally unstable by an elementary maximum estimate. The same holds at $d$, using \cite[Theorem~5]{ggn} in the plane and \cite[Theorem~7.5]{ggn} or \cite[Theorem~4]{bsv} in higher dimensions. In each case one finite list of singleton and axis-segment one-write rates per budget drives every initial configuration locally to all ones, uniformly in the start and independently of the requested accuracy.
+
+\emph{(Opposite phase)} In both clocks the all-one phase of $F_d$ is stable for $p>2$, so $p_*^{(1)}\le2$.
+\end{mainthm}
+Exchanging bits in (U-s), a rule eroding zero-islands is stable about one, and a rule eroding both island types is stable about both phases for $p>d$. In either clock $F_d$ is a stable two-phase memory above $d$. Its zero phase fails below $d$ and, with the stated passage input, at $d$. For $d\ge3$ the phase thresholds differ: $d$ against at most two.
+
+For continuous-time planar NEC the statement includes weights beyond powers.
+\begin{mainthm}[Cardinality threshold]\label{thm:A}
+For $w_p(k)=k^p$, the zero phase of continuous-time planar NEC is stable exactly when $p>2$, and totally unstable when $p\le2$. At $p=2$, each positive budget admits a finite list of singleton and horizontal and vertical segment one-writes whose rates drive every start locally to all ones, uniformly in the initial configuration. NEC is stable at every weight $w$ with $\inf_{k\ge1}w(k)/k^p>0$ for some $p>2$, in particular at $e^{\mu k}$ for every $\mu>0$.
+\end{mainthm}
+The finite rate list in the critical assertion depends on the budget and works for every requested late-time accuracy.
+
+
+
+\subsection{Joint hits and the quantum consequence}
+In this subsection the dynamics is continuous-time planar NEC. For a random fault set $F\subset\Z^2\times[0,\infty)$, write
+\[
+ \pi_\mu(S)=\Prob_\mu\{F\text{ meets every cell in }S\},
+ \qquad \{x\}\times[j,j+1),\quad j\in\N_0,
+\]
+where $S$ is a finite set of distinct unit cells. A criterion on a class $\mathscr C$ is a function $\Theta:\mathscr C\to[0,\infty]$ such that $\err(\mu_n)\to0$ if and only if $\Theta(\mu_n)\to0$ for every sequence in $\mathscr C$. It is monotone if coordinatewise $\pi_\mu\le\pi_\nu$ implies $\Theta(\mu)\le\Theta(\nu)$. At a fault point the content of its site may be set arbitrarily. Let $\err(\mu)$ have the meaning of \eqref{eq:error}. Consider any class $\mathscr C$ of spatially translation-invariant fault laws independent of vote clocks that contains all the Poisson-write laws above and all laws satisfying $\pi_\mu(S)\le q^{|S|}$ for some $q<1$.
+
+Unconditional joint hits cannot give a monotone characterization on this class.
+\begin{mainthm}[No monotone joint-hit criterion]\label{thm:B}
+For continuous-time NEC on $\Z^2$ about zero, let $\mu_k$ consist of horizontal and vertical $k$-site segment writes, each at rate $\delta_k/k^2$ per translate, where $\delta_k\to0$ and $k\delta_k\to\infty$. There are mixture laws $\nu_k$---dense independent singleton faults throughout with probability $g_k\to0$, and no faults otherwise---such that, for some $b_k<1$,
+\[
+ \pi_{\mu_k}(S)\le\pi_{\nu_k}(S)\le b_k^{|S|}\quad\text{for every finite }S,
+ \qquad \err(\mu_k)\to1,\quad\err(\nu_k)\to0.
+\]
+Consequently no monotone joint-hit criterion exists on any class containing these laws. The unstable-error estimate is asymptotic.
+\end{mainthm}
+This covers formulas made from nonnegative weighted sums, suprema and nondecreasing functions, with any fixed geometric weight for each $S$, including weights depending on deterministic fill sets and lifetimes. The stable comparator uses a single random gate fixed for the whole realization.
+
+Planar voting also determines a stationary readout at the Lindbladian of \cite[Section~9]{robust}.
+\begin{corollary}\label{cor:intro}
+At $\Lzero$, whose votes act within planes of $\Z^4$ by NEC, every quadratic-cardinality incident diamond-norm ball about $\Lzero$ contains a finite-range classical reset perturbation with $V_n=0$ for every $n$ and every ordered-state tolerance $\gamma$. For $p>2$, sufficiently small incident $k^p$ opportunity rates of measure-then-random-update channels (Section~\ref{sec:quantum}) preserve both readout margins of \cite{robust}.
+\end{corollary}
+The exponent entering these corollaries is two because the votes act within planes. Planar writes and the projection $|Y\cap\text{plane}|\le|Y|$ bring both conclusions under Theorem~\ref{thm:A}. Section~\ref{sec:quantum} recalls $V_n$ from \cite{robust} and gives both perturbation classes exactly.
+
+\subsection{Relation to the literature and reading guide}
+Gray's continuous-time stability theorem \cite{gray} and the block comparison of \cite[Lemma~9.7]{robust} address asynchronous clocks. The deterministic contour theorem of Swart--Szab\'o--Toninelli \cite[Lemma~10, Definitions~17, 20 and 21, Theorem~22, (5.7) and Lemma~40]{sst} is an input to our upper bound. A polynomially rare write on a large support can violate a product bound on its sites. Here the diameter of that support is unrestricted.
+
+The count in Section~\ref{sec:stability} is a greedy-lattice-animal estimate in the sense of Cox--Gandolfi--Griffin--Kesten and Martin \cite{cggk,martin-animal}. For independent vertex weights Martin's sufficient condition integrates a fractional power of their tail. Baslingker--Spivak--Vir\'ag give a common sharp integral criterion for animals and directed paths in that setting \cite{bsv-animal}. Our weights come from events that can cover many separated vertices. The multiplicity of representatives is what permits a comparable count.
+
+Fern\'andez--Toom study probabilities of aligned regions in invariant measures of noisy eroders \cite{ft}. Hartarsky--Szab\'o apply Toom contours to bootstrap percolation \cite{hs}. For threshold-two polluted bootstrap percolation in $d\ge3$, Gravner--Holroyd prove that the final occupied density tends to one as both initial occupation and pollution tend to zero \cite{gh}. In our dynamics subsequent votes can erase each newly occupied site. Heavy-tailed directed passage is studied by Hambly--Martin \cite{hm}. At the endpoint we use a law for which the finite moment discussed by Martin \cite[Introduction, p.~2909]{martin} permits superlinear passage.
+
+For the classical threshold read Sections~\ref{sec:stability}--\ref{sec:growth}. The imported inputs are the deterministic contour theorem and the critical passage estimate. Section~\ref{sec:autonomous} treats the separate space-time fault model of the quantum memory. For the planar fault-law obstruction and the readout consequences, Theorems~\ref{thm:A} and~\ref{thm:B} lead directly to Sections~\ref{sec:hits} and~\ref{sec:quantum}.

@@ -1,0 +1,106 @@
+\section{Uniform stability above the spatial dimension}\label{sec:stability}
+All-one contents dominate every permitted write by coupling on the same supports and native votes, even for contents chosen from the past. In continuous time, the backward vote ancestry of a finite set on a bounded interval is dominated by a finite-rate branching process with bounded offspring. Conditional on the vote clocks, finitely many incident writes meet this finite ancestry almost surely. This constructs the extremal process. Its monotone semigroup $P_t$ satisfies $\delta_0P_s\ge\delta_0$, whence $\delta_0P_{s+t}\ge\delta_0P_t$. In synchronous time the finite backward cone gives the construction directly.
+
+\subsection{A walk through distinct faulty cells}
+Let $\Phi$ be a synchronous eroder about zero. In its recursion allow a specified set of space-time cells to force a one after the local update. A one at a queried cell above a zero start implies a finite nearest-neighbor walk from that cell in $\Z^D$, $D=d+1$, visiting $s$ distinct forced cells. Its length $L$ satisfies
+\begin{equation}\label{eq:tour}
+ 1+L\le C_\Phi s .
+\end{equation}
+The forced set here is deterministic. We derive the bound to specify the constant and the rules to which it applies.
+
+Complement bits so that good is one. The complemented local map $\phi$ is nonconstant, monotone and erodes finite zero islands in ones. By \cite[Lemma~10]{sst} (the polar form of Toom's criterion, credited there to Ponselet, Lemma~12), there are linear forms $L_j$ summing to zero and forcing one-sets $A_j$, $1\le j\le\sigma$, $2\le\sigma\le d+1$, with
+\[
+ \varepsilon_j=\min_{a\in A_j}L_j(a),\qquad
+ \varepsilon=\sum_j\varepsilon_j>0.
+\]
+Ones throughout a forcing set suffice for output one. Replace $\phi$ by the disjunction of the corresponding conjunctions. The smaller good map still has a zero at the queried cell whenever the original good process does. Extend the past by clean maps. The homogeneous good trajectory until the start is maximal, and deterministic forward updating gives the maximal trajectory thereafter.
+
+For this automaton of \cite[Definition~20]{sst}, Theorem~22 gives a connected rooted contour present in the sense of Definition~21. Its sinks lie at defects, and Definition~17(i) makes their images distinct. Write $\Delta=\bigcup_j A_j$, $r=\max_{a\in\Delta}\|a\|_1$, $R_j=-\min_\Delta L_j$ and $R_\Sigma=\sum_j R_j$. In Section~5.1, (5.7), each edge displaces by $(a,-1)$ with $a\in\Delta$. Lemmas~38 and~40 give a common edge count $n_{\rm e}$ per charge and
+\[
+ n_{\rm e}\le(1+R_\Sigma/\varepsilon)(s-1).
+\]
+These statements hold in arbitrary spatial dimension. Traverse a spanning tree twice, interpolating each edge by at most $r+1$ unit steps. Thus
+\[
+ 1+L\le1+2\sigma(r+1)(1+R_\Sigma/\varepsilon)(s-1).
+\]
+A one-vertex contour gives $s=1,L=0$. For the complemented $F_d$, the threshold is $d$ on $d+1$ inputs. Use the linear forms $L_j(x)=-x_j$ for $j\le d$ and $L_{d+1}(x)=\sum_kx_k$, with $A_j=\{0\}\cup\{\be_k:k\ne j\}$ for $j\le d$ and $A_{d+1}=\{\be_1,\ldots,\be_d\}$. The advances are $(0,\ldots,0,1)$, the ranges $(1,\ldots,1,0)$ and $r=1$. The per-charge factor is $d+1$, and $C_\Phi=1+4(d+1)^2$ suffices, giving $65$ in dimension three.
+
+\subsection{How many distinct writes can a walk use?}
+A write meeting a buffered space-time cell may force that cell. Suppose a write on $Y$ meets at most $K|Y|$ cells and that the mean number of writes with $K|Y|\ge m$ meeting any specified cell is bounded by
+\begin{equation}\label{eq:rho}
+ \rho_m=A\sum_{K|Y|\ge m}|Y|r_Y .
+\end{equation}
+Ordinary unit cells have $K=A=1$. For a fixed root and $m=1,2,4,\ldots$, consider finite walks of length $L$ and selections of $\ell$ distinct writes. Assign each write at least $m$ distinct visited cells that it meets, with disjoint assignments. Let $Z_m$ be the supremum of $\ell/(1+L)$, zero for an empty selection. It lies in $[0,1]$.
+
+\begin{lemma}[Representatives of a write]\label{lem:rep}
+For $D=d+1\ge2$ there is a constant $c_D$ such that $\E Z_m\le c_D(\rho_m/m)^{1/D}$. For independent failed tests attached to distinct cells of a single color, each with failure probability at most $u$, the expected supremum of the number of distinct failures divided by $1+L$ is at most $c_Du^{1/D}$.
+\end{lemma}
+\begin{proof}
+On $Z_m>b$, $0<b\le1$, some walk has $\ell>b(1+L)$. Choose one assigned cell as representative of each selected write. Sorting by first visit and keeping the marks as labels gives at least $m^\ell$ different ordered lists. Their total successive $\ell^1$ displacement, starting at the root, is at most $L<\ell/b$. For a prescribed cell list the Poisson factorial moment formula bounds the expected number of distinct mark tuples by $\rho_m^\ell$: integrate one incidence indicator per cell against the product intensity. A mark may meet several prescribed cells. The factorial formula still counts tuples of distinct marks.
+
+The number of displacement lists is at most
+\[
+ \left(e\sum_{v\in\Z^D}e^{-b\|v\|_1}\right)^\ell
+ =\bigl(e\coth(b/2)^D\bigr)^\ell\le(c b^{-D})^\ell ,
+\]
+where $c=e3^D$ suffices. Divide the expected count by $m^\ell$, then sum over $\ell$. With $x=\rho_m/m$,
+\[
+ \Prob(Z_m>b)\le\min\left(1,\sum_{\ell\ge1}(cx/b^D)^\ell\right).
+\]
+If $x=0$ the claim follows directly. Otherwise split the tail integral at $b_0=(2cx)^{1/D}$. For $b_0<1$ it is at most $b_0+\int_{b_0}^1 2cx b^{-D}\dd b\le b_0D/(D-1)$. For $b_0\ge1$ use $Z_m\le1$. For one color a list of distinct cells has joint failure probability at most $u^\ell$. The same displacement count with $m=1$ and $x=u$ proves the second assertion.
+\end{proof}
+
+Assign every sink to a covering write, giving priority to a clock-test failure if one is present. The latter option will be used below with $q$ colors. In one dyadic class $[m,2m)$ of assigned loads the total number of sinks is at most $2mZ_m(1+L)$. Divide by $1+L$, sum the classes and the distinct failure densities of each color, and use \eqref{eq:tour}. A root error implies that this sum is at least $1/C_\Phi$. Markov's inequality bounds its probability by
+\begin{equation}\label{eq:main-bound}
+ C_\Phi c_D\left(q u^{1/D}
+       +2\sum_{m\ {\rm dyadic}}(m^{D-1}\rho_m)^{1/D}\right).
+\end{equation}
+Nonnegative summation includes countably many shapes. For $\|r\|_{w_p}\le\eps$ and $p>d$, \eqref{eq:rho} gives
+\[
+ \sum_{m\ {\rm dyadic}}(m^{D-1}\rho_m)^{1/D}
+ \le (AK^p\eps)^{1/D}\sum_{j\ge0}2^{j(d-p)/D}
+ =\frac{(AK^p\eps)^{1/D}}{1-2^{(d-p)/D}} .
+\]
+This is the dyadic form of the greedy-animal integral $\int\Prob(W>t)^{1/D}\dd t$ with effective tail $\rho_m/m$.
+
+For synchronous votes use the fields just before successive votes. From one such field the next is obtained by applying $\Phi$ and forcing every site hit in the ensuing unit interval. The field before vote one is obtained the same way from zero. Use $q=0$, $A=K=1$ in \eqref{eq:main-bound}. Between votes one-writes only increase the field, so the next pre-vote bound controls every observation. This proves (U-s) uniformly over shapes, dates, sites and contents.
+
+\subsection{A sufficient comparison for rate-one clocks}
+\begin{definition}[Buffered block comparison]\label{def:block}
+For a monotone binary finite-neighborhood physical rule, there are arbitrarily large integer scales $H$ at which translated finite blocks $C_H(g)$, $g\in\Z^d$, partition space. Time is divided into slabs of length $0<T_H<\infty$. Each block has a buffered window of at most $B_H<\infty$ sites. At most $K$ windows per slab contain any physical site. A failure test for each block and slab is measurable with respect to the native vote marks in that window during that slab. Each test fails with probability at most $u_H\to0$. The cells admit $q$ colors with independence of the failures at distinct cells of any one color.
+
+Let $X_n(g)$ flag an error in $C_H(g)$ at time $nT_H$. On a successful test, if no write meets the window in the slab, $X_{n+1}(g)\le\Phi(X_n)(g)$ for every incoming configuration and exterior history. Here $\Phi$ is a synchronous finite-neighborhood binary monotone eroder about zero on the block indices. The rule $\Phi$, overlap bound $K$ and color bound $q$ are independent of $H$.
+\end{definition}
+A characterization of continuous-time stable eroders even for independent noise is unavailable. Gray gives sufficient conditions \cite{gray,gacs}. The planar comparison comes from \cite[Lemma~9.7, proof, \emph{Blocks}, \emph{Coarse domination} and \emph{Order of choices}]{robust}, following the clock-block method of \cite[Theorem~1 and Appendix~B]{cl}. For the class just defined, force a coarse one on a failure or a write-window intersection. By induction the forced recursion from zero dominates all physical block flags. A write on $Y$ meets at most $K|Y|$ windows, and summing physical incidence over the sites of one window gives \eqref{eq:rho} with $A=T_H B_H$. Apply \eqref{eq:main-bound}. First choose $H$ to make the test term small, then choose $\eps$ to make the write term small at that $H$. The constants in the test term are independent of $H$. The blocks cover every site and time monotonicity from zero extends the bound from endpoints to all dates. This proves (U-c). In either upper bound the same reasoning applies to any weight $w(k)\ge c k^p$ for $c>0$, $p>d$, since its budget controls the power budget.
+
+\subsection{The corner rule belongs to the class}
+For either threshold $2$ or $d$ on $\{0,\be_1,\ldots,\be_d\}$, $d\ge2$, coordinate minima of a finite one-island cannot decrease: below any minimum at most one input can lie in the island. Each new one needs a positive-direction parent, so the largest coordinate sum decreases by at least one per nonempty step. It is bounded below by the sum of the original minima. This proves erosion for $F_d$ and its bit complement.
+
+Use $C_H(g)=-Hg+\{-(H-1),\ldots,0\}^d$ and the buffer $\bigcup_{s\in\Lambda}C_H(g+s)$, where $\Lambda=[-R,R]^d\cap\Z^d$. The predecessor sets are
+\[
+ N_j=\{s\in\Lambda:s_j\ge0\}\ (1\le j\le d),\qquad
+ N_*=\{s\in\Lambda:\textstyle\sum_j s_j\le-1\}.
+\]
+For each $N$ run the clean test with zeros on $\bigcup_{s\in N}C_H(g+s)$, ones elsewhere and the exterior of the window held at one. Fail if any test has a one in the target block at the endpoint. A successful test and a write-free window give the comparison of Definition~\ref{def:block} with
+\[
+ \Phi(\xi)(g)=\bigwedge_N\bigvee_{s\in N}\xi(g+s).
+\]
+Indeed a zero output of $\Phi$ supplies an entire clean predecessor union, and the pinned-one test dominates the physical evolution. For the forms $g_1,\ldots,g_d,-\sum_jg_j$, each new coarse error has a predecessor in the corresponding set. Hence the first $d$ maxima over the errors cannot increase and the last drops by at least one. Their sum is nonnegative on nonempty sets. This proves coarse erosion. The complemented rule has forcing sets $N_j,N_*$, advances $(0,\ldots,0,1)$ and ranges $(R,\ldots,R,dR)$ since their union is $\Lambda$. The per-charge contour factor is $1+2dR$.
+
+Translate $g$ to zero. Inside the buffer the $j$th predecessor union equals $\{x_j\le0\}$ intersected with the buffer. The last includes the buffered part of $\{\sum x_j\ge H\}$ since $x\in C_H(s)$ implies $\sum x_j\le-H\sum s_j$. In infinite volume the first half-space stays zero because at most one input lies outside it. The last stays zero because all its inputs lie in it. For this last test, starting with just the half-space zero gives an upper bound on errors. Certify a site below it at its first vote after all $d$ positive-direction neighbors are certified. Thereafter at most its own input can be one. Exposing sites in decreasing order of their coordinate sum gives independent mean-one exponential waits. From a target site each directed path to the half-space uses $m=H-\sum_jx_j\le(d+1)H$ waits. There are $d^m$ paths, and their exponential moment bound at $1/2$ gives failure by time $T$ at most $(2d)^{(d+1)H}e^{-T/2}$ per target.
+
+A discrepancy caused by the frozen exterior needs an ordered chain of at least $RH$ positive spatial steps when followed backwards. At a discrepancy trace to a differing input before the last update, skipping repeated self inputs. Each spatial step requires an ordered vote at a distinct site and the positive-direction boundary is at distance at least $RH+1$. For one target, integration over ordered times bounds the chance of such a chain by $d^{RH}T^{RH}/(RH)!$. Take
+\[
+ T=T_H=t_0H,\qquad t_0=4(d+1)\log(2d),\qquad R=\lceil4ed t_0\rceil .
+\]
+The chain bound is at most $4^{-RH}$, and the infinite-volume passage bound at most $(2d)^{-(d+1)H}$. A union bound over $H^d$ targets and $d+1$ tests gives $u_H\to0$. The windows have $B_H=(2R+1)^dH^d$ sites. Residues of $g$ modulo $2R+1$ in each coordinate give disjoint same-color windows, and distinct slabs use independent increments. Thus $K=q=(2R+1)^d$ works.
+
+For planar NEC one can keep the constants of \cite[Lemma~9.7, equation~(9.1), p.~24, and the unnumbered comparison on p.~25]{robust}. With $R=256$ and $T=12H$, the preceding two estimates give $u_H\le H^2e^{-(6-3\log4)H}+3H^2 2^{-256H}$ since $24e/256<1/2$. The per-charge factor is $1025$ and the tour bound for a contour with $s$ sinks is $1+2\cdot3\cdot513\cdot1025(s-1)\le3.2\cdot10^6s$. This gives the positive assertion of Theorem~\ref{thm:A}. If $w(k)\ge c k^p$ for $p>2$ and $c>0$, then $\|r\|_{w_p}\le\|r\|_w/c$. In particular $\sup_{k\ge1}k^pe^{-\mu k}<\infty$ gives the claimed exponential weights.
+
+\subsection{The opposite phase}
+Under $F_d$ a zero output requires at least $d$ zero inputs. Among $0,\be_1,\be_2$ at least two must therefore be zero. In each parallel coordinate two-plane, planar NEC with the same votes and the plane intersections of all zero-writes dominates the zero indicators, by induction over updates. This argument works for either clock. On one plane the primitive processes for different intersecting translates are independent. Grouping equal translated supports superposes disjoint lists of clocks. If $Y_u$ denotes the planar slice at transverse displacement $u$, the resulting price is
+\[
+ \sum_Y r_Y\sum_{u:\,Y_u\ne\varnothing}|Y_u|^{p+1}
+       \le\sum_Yr_Y|Y|^{p+1}\qquad(p\ge0).
+\]
+The inequality uses $\sum_u|Y_u|=|Y|$ and superadditivity. The planar bound gives stability about one for every $p>2$.
