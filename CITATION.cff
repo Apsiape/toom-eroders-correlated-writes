@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "Synchronous Toom eroders on Z^d are stable under correlated writes priced at k^p per site for every p > d, and for d ≥ 2 the exponent d is sharp"
 version: 1.0.0
+doi: "10.5281/zenodo.24822340"
 date-released: '2026-12-04'
 license: CC-BY-4.0
 authors:

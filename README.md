@@ -1,6 +1,6 @@
 # Synchronous Toom eroders on Z^d are stable under correlated writes priced at k^p per site for every p > d, and for d ≥ 2 the exponent d is sharp
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24822340) (all versions); version 1.0.0: [10.5281/zenodo.24822341](https://doi.org/10.5281/zenodo.24822341).
 
 ## Abstract
 
@@ -43,6 +43,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Synchronous Toom eroders on Z^d are stable under correlated writes priced at k^p per site for every p > d, and for d ≥ 2 the exponent d is sharp*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Synchronous Toom eroders on Z^d are stable under correlated writes priced at k^p per site for every p > d, and for d ≥ 2 the exponent d is sharp*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24822341. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the build script under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
